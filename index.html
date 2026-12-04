@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Skeleton Workout</title>
+<meta name="theme-color" content="#0c0813">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Workout">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Hind:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0c0813;--card:#17111f;--card2:#22182d;--ink:#f4eff7;--mut:#9a8fa8;--acc:#ff2e7e;--glow:rgba(255,46,126,.38);--bone:#f3eadf;--line:#2e2339;--on:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:light;--bg:#fbf3f6;--card:#fff;--card2:#f4e8ee;--ink:#1c1024;--mut:#76607f;--acc:#e0125f;--glow:rgba(224,18,95,.25);--bone:#3b2c47;--line:#e6d6df}}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Hind,"Noto Sans Devanagari",system-ui,sans-serif;font-size:16px;line-height:1.45}
+.d{font-family:"Baloo 2","Noto Sans Devanagari",system-ui,sans-serif}
+#app{max-width:520px;margin:0 auto;padding:0 14px 190px}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+header .st{flex:1;display:flex;gap:18px}
+header small{display:block;color:var(--mut);font-size:12px}
+header b{font-size:20px;font-family:"Baloo 2",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header b.a{color:var(--acc)}
+.fin{background:var(--acc);color:var(--on);font-weight:600;border-radius:12px;padding:10px 20px;transition:transform .15s,box-shadow .3s;box-shadow:0 0 0 0 var(--glow)}
+.fin:active{transform:scale(.95)}
+.fin.rdy{animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px transparent;transform:scale(1.04)}0%{box-shadow:0 0 0 0 var(--glow)}}
+.hero{position:relative;margin:16px 0;border-radius:24px;padding:14px 16px 16px;background:radial-gradient(120% 90% at 50% 0%,var(--glow),transparent 62%),var(--card);overflow:hidden;border:1px solid var(--line)}
+.hero .w{position:relative;height:250px;animation:in .6s cubic-bezier(.2,.9,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(12px) scale(.96)}}
+.hero canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}.hero canvas:active{cursor:grabbing}.hint{position:absolute;right:4px;bottom:4px;font-size:12px;color:var(--mut);background:var(--card2);border-radius:10px;padding:3px 10px;pointer-events:none;animation:fo 6s forwards}@keyframes fo{70%{opacity:1}100%{opacity:0}}.hero.beat{animation:beat .9s ease-out}@keyframes beat{35%{box-shadow:0 0 60px var(--glow)}}
+.hero h2{margin:0;font-size:27px;line-height:1.1;animation:in .5s}
+.hero p{margin:4px 0 0;color:var(--mut)}
+.hero .tgt{color:var(--acc);font-weight:600}
+.opt{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--acc)}
+.ex{margin:22px 0 8px;transition:opacity .4s}
+.ex.fd{opacity:.45}
+.ex h3{margin:0;font-size:21px;color:var(--acc);font-weight:600}
+.chips{display:flex;gap:8px;margin:8px 0}
+.chip{background:var(--card2);border-radius:12px;padding:6px 12px;font-size:14px;color:var(--mut)}
+.note{color:var(--mut);font-size:14px;margin:0 0 6px}
+.row{display:grid;grid-template-columns:44px 1fr 1.4fr 48px;gap:10px;align-items:center;padding:5px 0;border-radius:14px;transition:background .4s}
+.row.h{color:var(--mut);font-size:12px;letter-spacing:.04em;padding:6px 0 2px}
+.row.done{background:var(--glow)}
+.num{background:var(--card2);border-radius:10px;height:40px;display:grid;place-items:center;font-weight:600}
+.prev{text-align:center;color:var(--mut)}
+.row input{width:100%;height:42px;text-align:center;font:inherit;font-size:18px;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:12px;transition:border-color .3s}
+.row input:focus{border-color:var(--acc)}
+.chk{width:48px;height:42px;border-radius:12px;background:var(--card2);display:grid;place-items:center;transition:background .3s,transform .2s}
+.chk svg{width:22px;height:22px;stroke:var(--mut);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:0;transition:stroke .3s}
+.chk.on{background:var(--acc);animation:pop .45s cubic-bezier(.3,1.7,.5,1)}
+.chk.on svg{stroke:var(--on);animation:draw .4s ease-out}
+@keyframes pop{0%{transform:scale(.7)}100%{transform:scale(1)}}
+@keyframes draw{from{stroke-dashoffset:24}}
+.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:496px;margin:0 auto;background:var(--card2);border:1px solid var(--acc);border-radius:24px;padding:14px 16px;display:flex;align-items:center;gap:14px;box-shadow:0 12px 40px var(--glow);transform:translateY(160%);opacity:0;transition:transform .55s cubic-bezier(.2,.9,.2,1),opacity .4s;z-index:9}
+.dock.open{transform:none;opacity:1}
+.ring{position:relative;width:84px;height:84px;flex:none}
+.ring svg{width:84px;height:84px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:6}
+.ring .bg{stroke:var(--line)}.ring .fg{stroke:var(--acc);stroke-linecap:round;stroke-dasharray:263.9;transition:stroke-dashoffset .25s linear}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:22px;font-family:"Baloo 2",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.dock .tx{flex:1;min-width:0}.dock .tx small{color:var(--mut)}.dock .tx div{font-weight:600;line-height:1.2}
+.btns{display:flex;flex-direction:column;gap:6px}
+.btns button{border-radius:10px;padding:7px 12px;background:var(--card);font-size:14px}
+.btns .s{background:var(--acc);color:var(--on);font-weight:600}
+.ov{position:fixed;inset:0;background:rgba(5,2,10,.78);display:grid;place-items:center;z-index:20;opacity:0;pointer-events:none;transition:opacity .4s;padding:20px}
+.ov.open{opacity:1;pointer-events:auto}
+.ov>div{background:var(--card);border:1px solid var(--acc);border-radius:26px;padding:26px;max-width:400px;width:100%;text-align:center;transform:scale(.9);transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.ov.open>div{transform:none}
+.ov h2{margin:0 0 6px;font-size:30px}
+.big{display:flex;justify-content:space-around;margin:18px 0}.big b{font-size:30px;display:block;color:var(--acc)}.big small{color:var(--mut)}
+.ov .fin{width:100%;padding:14px}
+.mu{font-size:19px;padding:8px 10px;border-radius:12px;background:var(--card2);transition:transform .15s}.mu:active{transform:scale(.9)}
+.dc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}.clk{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.clk b{font-size:19px}.clk span{color:var(--acc);font-weight:600;font-variant-numeric:tabular-nums}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.wd{text-align:center;border-radius:14px;padding:6px 0;background:var(--card2)}.wd small{display:block;color:var(--mut);font-size:12px}.wd b{display:block;font-size:17px}.wd i{display:block;height:14px;font-style:normal;font-size:11px;color:var(--acc);line-height:14px}
+.wd.td{outline:2px solid var(--acc);animation:ring 2.4s ease-in-out infinite}@keyframes ring{50%{box-shadow:0 0 18px var(--glow)}}
+.dm{margin:10px 0 0;color:var(--mut);font-size:14px}.dm b{color:var(--ink)}
+.ent{animation:up .6s cubic-bezier(.2,.9,.2,1) both}@keyframes up{from{opacity:0;transform:translateY(18px)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header><div class="st"><div><small>Duration</small><b class="a" id="dur">0s</b></div><div><small>Sets</small><b id="sets">0/0</b></div></div><button class="mu" id="mu" aria-label="Sound on or off">🔊</button><button class="fin" id="fin">Finish</button></header>
+<div class="hero" id="hero"><div class="w" id="sk"></div><h2 class="d" id="hn"></h2><p id="hs"></p></div>
+<div id="day"></div>
+<div id="list"></div>
+</div>
+<div class="dock" id="dock"><div class="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" id="rf" cx="50" cy="50" r="42"/></svg><b id="rt">0:00</b></div><div class="tx"><small>आराम करो</small><div id="nx"></div></div><div class="btns"><button id="add">+15s</button><button class="s" id="skp">Skip</button></div></div>
+<div class="ov" id="ov"><div><h2 class="d">Workout पूरी!</h2><div class="big"><div><b id="o1">0</b><small>Sets</small></div><div><b id="o2">0</b><small>Time</small></div></div><p id="o3" style="color:var(--mut)"></p><button class="fin" id="oc">ठीक है</button></div></div>
+<script>
+function A(a,b,c,d){return[100,30,100,52,a,b,c,d,100,102,100,142,100,178]}
+var HG=[100,54,100,76,100,50,100,22,100,128,100,152,100,176];
+var D1=[["Arm Circles",1,"30 reps",30,30,"reps",[A(100,33,100,14),A(120,52,142,52),A(100,72,100,92),A(80,52,58,52)],4000,0,180,"बड़े गोल घेरे बनाओ।",1],
+["Wrist Rotation",1,"30 reps",30,30,"reps",[A(122,70,148,62),A(122,70,156,70),A(122,70,148,78),A(122,70,140,70)],2400,0,180,"",1],
+["Pull Up",4,"Maximum reps",120,0,"reps",[HG,[100,20,100,44,112,40,100,22,100,96,100,120,100,144]],3200,1,180,"छत की किनारी पर।",2],
+["Desi Dand",4,"12-20 reps",90,12,"reps",[[62,126,74,118,60,148,50,176,115,80,135,130,160,176],[60,150,78,158,75,160,50,176,125,150,145,162,165,176]],2800,0,180,"",2],
+["Squat (Bodyweight)",4,"20-35 reps",90,20,"reps",[A(118,66,136,66),[92,62,88,84,108,92,128,86,66,130,116,128,100,178]],3000,0,180,"",2],
+["Lying Leg Raise",3,"15-20 reps",60,15,"reps",[[30,158,48,160,62,162,80,162,100,160,135,160,170,160],[30,158,48,160,62,162,80,162,100,160,100,118,100,78]],3000,0,172,"",2]];
+var D3=[["Dead Hang",2,"Max hold (sec)",90,0,"sec",[HG,[100,58,100,80,100,52,100,22,100,132,100,156,100,178]],3600,1,180,"फिसलने से 2-3 सेकंड पहले उतर जाओ।",3],
+["Wrist Curls",2,"15-20 reps",45,15,"reps",[[70,40,72,62,92,98,140,104,74,112,128,112,128,170],[70,40,72,62,92,98,138,86,74,112,128,112,128,170]],2400,0,172,"2s ऊपर, 1s होल्ड, 2s नीचे।",3],
+["Reverse Wrist Curls",2,"12-15 reps",45,12,"reps",[[70,40,72,62,92,98,142,90,74,112,128,112,128,170],[70,40,72,62,92,98,138,106,74,112,128,112,128,170]],2400,0,172,"हथेली नीचे। 2s ऊपर, 1s होल्ड, 2s नीचे।",3],
+["Towel Twist / Bottle Rotation",2,"30-40 sec",45,35,"sec",[A(122,72,146,60),A(122,72,146,84)],1800,0,180,"मोटा तौलिया निचोड़ो।",3],
+["Rubber Band Finger Extension",2,"20-25 reps",30,20,"reps",[A(122,70,148,70),A(122,70,160,70)],1600,0,180,"उंगलियां पूरी फैलाओ, 1s रुको।",3]];
+var PN=["","Part 1 · Warm-up","Part 2 · Main","Part 3 · Tendons"];
+var S={ex:[],start:0,rest:null,hero:-1,hist:{}},$=function(i){return document.getElementById(i)};
+try{S.hist=JSON.parse(localStorage.getItem("skwk")||"{}")}catch(e){}
+function isP3(){return [1,3,5].indexOf(new Date().getDay())>=0}
+function build(){var L=D1.concat(isP3()?D3:[]);S.ex=L.map(function(d){var s=[];for(var k=0;k<d[1];k++)s.push({v:"",d:0});return{n:d[0],ns:d[1],t:d[2],r:d[3],df:d[4],u:d[5],P:d[6],per:d[7],bar:d[8],g:d[9],note:d[10],part:d[11],s:s}});S.hero=-1;render()}
+var CK='<svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+function cur(){for(var i=0;i<S.ex.length;i++)for(var j=0;j<S.ex[i].s.length;j++)if(!S.ex[i].s[j].d)return[i,j];return null}
+function total(){return S.ex.reduce(function(a,e){return a+e.ns},0)}
+function done(){return S.ex.reduce(function(a,e){return a+e.s.filter(function(s){return s.d}).length},0)}
+function render(){
+ var h="",lp=0;
+ S.ex.forEach(function(e,i){
+  if(e.part!==lp){lp=e.part;h+='<div style="margin-top:26px;color:var(--mut);font-size:13px">'+PN[lp]+'</div>'}
+  var all=e.s.every(function(s){return s.d}),pv=S.hist[e.n]||[];
+  h+='<section class="ex'+(all?" fd":"")+(S.in?"":" ent")+'" style="animation-delay:'+i*70+'ms"><h3 class="d" data-pin="'+i+'" style="cursor:pointer">'+e.n+' ▸</h3><div class="chips"><span class="chip">Rest: '+(e.r>=60?Math.floor(e.r/60)+"min "+(e.r%60)+"s":e.r+"s")+'</span><span class="chip">'+e.t+'</span></div>'+(e.note?'<p class="note">'+e.note+'</p>':"")+'<div class="row h"><span style="text-align:center">SET</span><span style="text-align:center">PREVIOUS</span><span style="text-align:center">'+(e.u==="sec"?"SEC":"REPS")+'</span><span></span></div>';
+  e.s.forEach(function(s,j){h+='<div class="row'+(s.d?" done":"")+'"><div class="num">'+(e.part===1?"W":j+1)+'</div><div class="prev">'+(pv[j]?"x "+pv[j]:"-")+'</div><input type="number" inputmode="numeric" min="0" data-i="'+i+'" data-j="'+j+'" value="'+s.v+'" placeholder="'+(e.df||0)+'" aria-label="'+e.n+' set '+(j+1)+'"><button class="chk'+(s.d?" on":"")+'" data-i="'+i+'" data-j="'+j+'" aria-label="Set '+(j+1)+' done">'+CK+'</button></div>'});
+  h+='</section>'});
+ $("list").innerHTML=h;S.in=1;heroUpd();stats();
+}
+function stats(){$("sets").textContent=done()+"/"+total();$("fin").classList.toggle("rdy",done()===total()&&total()>0)}
+function heroUpd(){
+ var c=cur(),pn=S.pin!=null,i=pn?S.pin:(c?c[0]:S.ex.length-1),e=S.ex[i];
+ if(pn){$("hn").textContent=e.n;$("hs").innerHTML='<span class="tgt">'+e.ns+' sets</span> · '+e.t}
+ else if(!c){$("hn").textContent="सब सेट पूरे";$("hs").innerHTML='<span class="tgt">Finish दबाओ</span>'}
+ else{$("hn").textContent=e.n;$("hs").innerHTML='<span class="tgt">Set '+(c[1]+1)+' / '+e.ns+'</span> · '+e.t}
+ if(S.hero!==i){S.hero=i;skel(e)}
+}
+var SK=null,YAW=-.6,PIT=.2,IDLE=1;
+function col(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+function skel(e){
+ var w=$("sk");w.style.animation="none";void w.offsetWidth;w.style.animation="";
+ w.innerHTML='<canvas id="cv" aria-label="3D skeleton, घुमाने के लिए खींचो"></canvas><span class="hint">घुमाकर देखो ↻</span>';
+ var cv=$("cv"),dn=0,lx=0,ly=0;
+ SK={e:e,cv:cv,c:{bone:col("--bone"),acc:col("--acc"),bg:col("--bg"),line:col("--line")}};
+ cv.onpointerdown=function(ev){dn=1;lx=ev.clientX;ly=ev.clientY;IDLE=0;cv.setPointerCapture(ev.pointerId)};
+ cv.onpointermove=function(ev){if(!dn)return;YAW+=(ev.clientX-lx)*.012;PIT=Math.max(-.7,Math.min(1,PIT+(ev.clientY-ly)*.008));lx=ev.clientX;ly=ev.clientY};
+ cv.onpointerup=cv.onpointercancel=function(){dn=0};
+ cv.ondblclick=function(){YAW=-.6;PIT=.2;IDLE=1};
+}
+function frame(t){
+ requestAnimationFrame(frame);
+ if(!SK)return;var e=SK.e,cv=SK.cv,C=SK.c,dpr=window.devicePixelRatio||1,r=cv.getBoundingClientRect();
+ if(!r.width)return;
+ if(cv.width!==Math.round(r.width*dpr)){cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr)}
+ var x=cv.getContext("2d"),W=cv.width,Hh=cv.height,sc=Hh/200,P=e.P,n=P.length,u=(t%e.per)/e.per*n,i=Math.floor(u),f=u-i,k=(1-Math.cos(Math.PI*f))/2,a=P[i],c=P[(i+1)%n],q=[];
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches)k=0;
+ for(var m=0;m<14;m++)q.push(a[m]+(c[m]-a[m])*k);
+ var yw=IDLE?-.6+.55*Math.sin(t/2600):YAW,cy=Math.cos(yw),sy=Math.sin(yw),cp=Math.cos(PIT),sp=Math.sin(PIT);
+ function R(p){var X=p[0]*cy+p[2]*sy,Z=-p[0]*sy+p[2]*cy,Y=p[1]*cp-Z*sp,Z2=p[1]*sp+Z*cp;return[W/2+X*sc,Hh/2+Y*sc+8*sc,Z2]}
+ function J(a,b,z){return[a-100,b-95,z||0]}
+ var pr=[];
+ function al(z){return Math.max(.4,Math.min(1,.72+z/130))}
+ function L(p1,p2,w,co){var A=R(p1),B=R(p2);pr.push({d:(A[2]+B[2])/2,f:function(){x.globalAlpha=al((A[2]+B[2])/2);x.strokeStyle=co;x.lineWidth=w*sc;x.beginPath();x.moveTo(A[0],A[1]);x.lineTo(B[0],B[1]);x.stroke()}})}
+ function D(p,rad,fi,st){var A=R(p);pr.push({d:A[2],f:function(){x.globalAlpha=al(A[2]);x.beginPath();x.arc(A[0],A[1],rad*sc,0,7);if(fi){x.fillStyle=fi;x.fill()}if(st){x.strokeStyle=st;x.lineWidth=2.6*sc;x.stroke()}}})}
+ x.clearRect(0,0,W,Hh);
+ var g=e.g+4-95,ac=C.acc,bn=C.bone;
+ x.save();x.globalAlpha=.55;x.strokeStyle=C.line;x.lineWidth=2*sc;x.beginPath();
+ for(var m=0;m<=40;m++){var an=m/40*6.2832,p=R([Math.cos(an)*78,g,Math.sin(an)*78]);m?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])}x.stroke();
+ [0,1.5708].forEach(function(an){var p1=R([Math.cos(an)*78,g,Math.sin(an)*78]),p2=R([-Math.cos(an)*78,g,-Math.sin(an)*78]);x.beginPath();x.moveTo(p1[0],p1[1]);x.lineTo(p2[0],p2[1]);x.stroke()});x.restore();
+ x.shadowColor=ac;x.shadowBlur=10*dpr;x.lineCap="round";
+ if(e.bar){L(J(100,20,-48),J(100,20,48),5,ac)}
+ var H=J(q[0],q[1]),S=J(q[2],q[3]),Pp=J(q[8],q[9]);
+ L(S,Pp,5.5,bn);L(H,S,4,bn);L(J(q[2],q[3],-14),J(q[2],q[3],14),4.5,bn);L(J(q[8],q[9],-8),J(q[8],q[9],8),4.5,bn);
+ [-1,1].forEach(function(sg){
+  var Es=J(q[4],q[5],sg*16),Ws=J(q[6],q[7],sg*15),Ss=J(q[2],q[3],sg*14),Ps=J(q[8],q[9],sg*8),K=J(q[10],q[11],sg*9),F=J(q[12],q[13],sg*9),T=J(q[12]+13,q[13],sg*9);
+  L(Ss,Es,4.6,ac);L(Es,Ws,4.2,ac);L(Ps,K,5,bn);L(K,F,4.6,bn);L(F,T,3.6,bn);
+  D(Ss,4.6,C.bg,ac);D(Es,4.2,C.bg,ac);D(Ws,4.8,ac,ac);D(Ps,4.8,C.bg,ac);D(K,4.6,C.bg,ac);D(F,4,C.bg,ac)});
+ var dx=Pp[0]-S[0],dy=Pp[1]-S[1],Ln=Math.hypot(dx,dy)||1,nx=dy/Ln,ny=-dx/Ln;
+ for(var m=0;m<4;m++){var tt=.14+m*.2,Cx=S[0]+dx*tt,Cy=S[1]+dy*tt,ry=9-m*.8,rz=14-m*1.6,pts=[];
+  for(var j=0;j<=16;j++){var an=j/16*6.2832;pts.push(R([Cx+nx*ry*Math.cos(an),Cy+ny*ry*Math.cos(an),rz*Math.sin(an)]))}
+  (function(pts){var d=0;pts.forEach(function(p){d+=p[2]});d/=pts.length;pr.push({d:d,f:function(){x.globalAlpha=al(d)*.85;x.strokeStyle=bn;x.lineWidth=2.4*sc;x.beginPath();pts.forEach(function(p,j){j?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])});x.stroke()}})})(pts)}
+ var hc=R(H);pr.push({d:hc[2]+1,f:function(){x.globalAlpha=1;var gr=x.createRadialGradient(hc[0]-4*sc,hc[1]-4*sc,1,hc[0],hc[1],12*sc);gr.addColorStop(0,bn);gr.addColorStop(1,ac);x.fillStyle=gr;x.beginPath();x.arc(hc[0],hc[1],11.5*sc,0,7);x.fill()}});
+ [-1,1].forEach(function(sg){D(J(q[0]+nx*8,q[1]+ny*8-1,sg*4.5),2.6,C.bg,null)});
+ pr.sort(function(p,q2){return p.d-q2.d});pr.forEach(function(p){p.f()});x.globalAlpha=1;
+}
+requestAnimationFrame(frame);
+function fmt(s){s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
+function dur(){var s=S.start?Math.floor((Date.now()-S.start)/1000):0;return s>=60?Math.floor(s/60)+"m "+s%60+"s":s+"s"}
+var AC=null,MUTE=false;try{MUTE=localStorage.getItem("skmute")==="1"}catch(e){}
+function ac(){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC}catch(x){return null}}
+function tone(f,t0,d,v,ty){var c=ac();if(!c||MUTE)return;var o=c.createOscillator(),g=c.createGain(),n=c.currentTime+t0;o.type=ty||"sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v,n+.015);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(c.destination);o.start(n);o.stop(n+d+.05)}
+var PN5=[523.25,587.33,659.25,783.99,880,1046.5];
+function sfx(k,j){if(k==="tap")tone(740,0,.07,.05);else if(k==="chk"){var f=PN5[Math.min(j||0,5)];tone(f,0,.35,.12);tone(f*2,0,.25,.04);tone(f*1.5,.07,.3,.05)}else if(k==="un")tone(330,0,.2,.08);else if(k==="tick")tone(880,0,.12,.08);else if(k==="end"){tone(784,0,.3,.12);tone(1046.5,.14,.45,.12)}else if(k==="done"){[523.25,659.25,783.99,1046.5,1318.5].forEach(function(f,m){tone(f,m*.11,.5,.11);tone(f/2,m*.11,.4,.04,"triangle")})}}
+function beep(n){sfx(n>=2?"end":"tick");try{navigator.vibrate&&navigator.vibrate(180)}catch(x){}}
+function burst(r){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;var cx=r.left+r.width/2,cy=r.top+r.height/2;for(var k=0;k<10;k++){var d=document.createElement("i");d.style.cssText="position:fixed;z-index:30;left:"+cx+"px;top:"+cy+"px;width:7px;height:7px;border-radius:50%;pointer-events:none;background:var(--acc)";document.body.appendChild(d);var an=k/10*6.283,ds=34+Math.random()*26;d.animate([{transform:"translate(-50%,-50%) scale(1)",opacity:1},{transform:"translate(calc(-50% + "+Math.cos(an)*ds+"px),calc(-50% + "+Math.sin(an)*ds+"px)) scale(.2)",opacity:0}],{duration:650,easing:"cubic-bezier(.2,.8,.3,1)"}).onfinish=(function(d){return function(){d.remove()}})(d)}}
+var DN=["रविवार","सोमवार","मंगलवार","बुधवार","गुरुवार","शुक्रवार","शनिवार"],DS=["र","सो","मं","बु","गु","शु","श"],MN=["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
+S.days={};try{S.days=JSON.parse(localStorage.getItem("skdays")||"{}")}catch(e){}
+function key(d){return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function nextP3(){var n=new Date();for(var k=1;k<=7;k++){var d=new Date(n);d.setDate(n.getDate()+k);if([1,3,5].indexOf(d.getDay())>=0)return DN[d.getDay()]}}
+function clk(){var n=new Date(),a=$("cd"),b=$("ct");if(!a)return;a.textContent=DN[n.getDay()]+", "+n.getDate()+" "+MN[n.getMonth()];b.textContent=n.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit",hour12:true})}
+function dayCard(){
+ var n=new Date(),mon=new Date(n);mon.setDate(n.getDate()-((n.getDay()+6)%7));S.day=n.getDate();
+ var h='<div class="dc"><div class="clk"><b class="d" id="cd"></b><span id="ct"></span></div><div class="wk">';
+ for(var k=0;k<7;k++){var d=new Date(mon);d.setDate(mon.getDate()+k);var wd=d.getDay(),p3=[1,3,5].indexOf(wd)>=0,td=key(d)===key(n);
+  h+='<div class="wd'+(td?" td":"")+'"><small>'+DS[wd]+'</small><b>'+d.getDate()+'</b><i>'+(S.days[key(d)]?"✓":p3?"●":"")+'</i></div>'}
+ h+='</div><p class="dm">'+(isP3()?'आज <b>Part 3 (Tendons &amp; Forearm)</b> का दिन है। सोम-बुध-शुक्र ●':'आज Part 3 की छुट्टी है, टेंडन को 48-72 घंटे रिकवरी चाहिए। अगला: <b>'+nextP3()+'</b>')+'</p></div>';
+ $("day").innerHTML=h;clk()}
+document.addEventListener("pointerdown",function(ev){var b=ev.target.closest("button");if(b&&!b.classList.contains("chk"))sfx("tap")});
+$("mu").textContent=MUTE?"🔇":"🔊";
+$("mu").onclick=function(){MUTE=!MUTE;try{localStorage.setItem("skmute",MUTE?"1":"0")}catch(e){}this.textContent=MUTE?"🔇":"🔊";sfx("tap")};
+function startRest(e){var nx=cur();if(!nx){return}var ne=S.ex[nx[0]];S.rest={end:Date.now()+e.r*1000,tot:e.r*1000,w:0};$("nx").textContent="अगला: "+ne.n+" · Set "+(nx[1]+1);$("dock").classList.add("open")}
+function stopRest(){S.rest=null;S.pin=null;heroUpd();$("dock").classList.remove("open")}
+setInterval(function(){$("dur").textContent=dur();clk();if(S.day!==new Date().getDate()&&!S.start){build();dayCard()}var r=S.rest;if(!r)return;var left=(r.end-Date.now())/1000;$("rt").textContent=fmt(left);$("rf").style.strokeDashoffset=263.9*(1-Math.max(0,left*1000/r.tot));if(left<=3&&left>0&&!r.w){r.w=1;beep(1)}if(left<=0){beep(2);stopRest()}},250);
+$("list").addEventListener("click",function(ev){
+ var p=ev.target.closest("[data-pin]");if(p){S.pin=+p.dataset.pin;heroUpd();window.scrollTo({top:0,behavior:"smooth"});return}var b=ev.target.closest(".chk");if(!b)return;var i=+b.dataset.i,j=+b.dataset.j,e=S.ex[i],s=e.s[j];
+ s.d=s.d?0:1;var br=b.getBoundingClientRect();sfx(s.d?"chk":"un",j);setTimeout(function(){if(s.d)burst(br)},0);S.pin=s.d?i:null;if(s.d){var hh=$("hero");hh.classList.remove("beat");void hh.offsetWidth;hh.classList.add("beat")}
+ if(s.d){if(s.v==="")s.v=String(e.df);if(!S.start){S.start=Date.now();try{navigator.wakeLock&&navigator.wakeLock.request("screen")}catch(x){}}render();startRest(e)}
+ else{render();stopRest()}
+});
+$("list").addEventListener("input",function(ev){var t=ev.target;if(t.tagName==="INPUT")S.ex[+t.dataset.i].s[+t.dataset.j].v=t.value});
+$("add").onclick=function(){if(S.rest){S.rest.end+=15000;S.rest.tot+=15000}};
+$("skp").onclick=stopRest;
+
+$("fin").onclick=function(){
+ sfx("done");var d=done();if(d>0){S.days[key(new Date())]=1;try{localStorage.setItem("skdays",JSON.stringify(S.days))}catch(x){}dayCard()}S.ex.forEach(function(e){if(e.s.some(function(s){return s.d}))S.hist[e.n]=e.s.map(function(s){return s.v||""})});
+ try{localStorage.setItem("skwk",JSON.stringify(S.hist))}catch(x){}
+ $("o1").textContent=d+"/"+total();$("o2").textContent=dur();$("o3").textContent=d===total()?"पूरी workout हो गई। पानी पियो और आराम करो।":"जितना किया, अच्छा किया।";stopRest();$("ov").classList.add("open")};
+$("oc").onclick=function(){$("ov").classList.remove("open");S.start=0;build()};
+build();dayCard();
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+</script>
+</body>
+</html>
